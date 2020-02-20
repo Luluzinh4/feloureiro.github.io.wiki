@@ -1,0 +1,219 @@
+% Para facilitar a manutenção é sempre melhore criar um arquivo por capitulo, para exemplo isso não é necessário 
+
+%---------------------------------------------------------------------------------------
+%\chapter{Modelo Teórico e Pressupostos (ou Hipóteses) da Pesquisa}
+%\lipsum[5-10]
+
+
+
+
+%---------------------------------------------------------------------------------------
+%\chapter{Metodologia}
+%\lipsum[3]
+
+%\section{Tipo de Pesquisa}
+%\lipsum[3-5]
+
+%\section{Plano Amostral (se Pesquisa Quantitativa)}
+%\lipsum[3-5]
+
+%\section{Instrumento de Pesquisa e Escalas Utilizadas (Escalas se Pesquisa Quantitativa)}
+%\lipsum[3-5]
+
+%\section{Coleta de Dados}
+%\lipsum[3-5]
+
+%\section{Análise de Dados}
+%\lipsum[3-5]
+
+
+%---------------------------------------------------------------------------------------
+\chapter{Desenvolvimento da Aplicação}
+Durante o capítulo será detalhado a metodologia utilizada para o desenvolvimento do sistema, as histórias de usuário e as ferramentas utilizadas na aplicação.
+
+\section{Metodologia}
+Durante a produção do presente trabalho foram utilizadas algumas metodologias de alicerce para garantir a qualidade e a produtividade do desenvolvimento do projeto. Primeiramente, a abordagem adotada para o desenvolvimento foi uma Metodologia Ágil, em suma, metodologias ágeis buscam definir objetivos principais durante a produção de um software, os 4 principais conceitos são: Pessoas e iterações ao contrário de processos e ferramentas; Software executável, ao contrário de documentação extensa e confusa; colaboração do cliente, ao contrário de constantes negociações de contrato; e Respostas rápidas para as mudanças, ao contrário de seguir planos previamente definidos. 
+
+Dentre as subdivisões das metodologias ágeis, a adotada foi a eXtreme Programming (XP). O XP estabelece principais ações a serem tomadas durante o desenvolvimento de software, que por sua vez, fazem uso de boas práticas e padrões da engenharia de software. A metodologia propõe o teste contínuo da aplicação, em vista disso, foi adotado duas formas de testes: testes unitários, usando o framework de testes javascript jest e testes de aceitação usando o framework Cucumber. Para atender o tópico que visa garantir a qualidade do código, foi adotado práticas de revisão de códigos e a dissolução de problemas grandes em menores para atender ao tópico que é declarado a importância de iterações pequenas, que sempre agregam valor à aplicação do cliente. A ferramenta usada para a gerência e organização dessas tarefas foi o Pivotal Tracker, que oferece ferramentas poderosas para a gestão de projetos ágeis.
+
+No que tange as ferramentas adotadas durante o desenvolvimento, a linguagem de programação utilizada foi o JavaScript, primeiro por ser uma aplicação web, o uso da linguagem facilita o desenvolvimento do front-end pela possibilidade de alterar elementos visuais dinamicamente e, além disso, as ferramentas para o desenvolvimento das páginas referentes aos usuários foi o Handlebars, Bootstrap e Zurb Foundation.
+
+Por fim, durante todo o processo deste trabalho, uma nutricionista fez o auxílio e treinamento sobre partes da aplicação que exigiam um conhecimento técnico.
+
+\section{Histórias de Usuário}
+Foi utilizado o conceito de histórias de usuário para descrever as funcionalidades da aplicação de acordo com as necessidades do usuário.
+
+\begin{itemize}
+\item Eu, enquanto usuário, quero realizar a pesquisa dos alimentos na aplicação, para que consiga visualizar a composição nutricional dos alimentos.
+\item Eu, enquanto usuário, quero realizar cadastro no sistema, para ter acesso a área de dietas.
+\item Eu, enquanto usuário logado, quero criar e customizar dietas ao meu gosto, para não ficar restrito a modelos de alimentação que não me competem.
+\item Eu, ao passo que busco organização em minha dieta, quero adicionar alimentos em todas as minhas refeições, para relembrar que eu preciso digerir tais alimentos e facilitar o meu dia a dia.
+\end{itemize}
+
+\section{Diagrama de Arquitetura}
+A figura 1 demostra a arquitetura da aplicação, o lado do cliente é especificado pelo browser, em que se comunica com o web service de interface que, no caso do Heroku, é provido pela AWS, que por sua vez comunica-se com o servidor de aplicação do Heroku propriamente dita, que tem a interface de conexão com o MongoDB Atlas, o banco de dados.
+
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.4]{img/diagrama-arquitetura.jpeg}
+	\caption{\label{fig_logo}Diagrama de Arquitetura}
+	\fonte{Os Autores}
+\end{figure}
+
+\section{Ferramentas Utilizadas}
+Nessa seção será falado sobre as ferramentas e frameworks utilizadas no desenvolvimento da aplicação, explanando sobre seu uso e a configuração dentro do sistema.
+
+Durante o desenvolvimento, algumas ferramentas foram consideradas para implementar no sistema, mas, após conversa com todas as pessoas do grupo, foi decidido não utilizar devido a problemas de curva de aprendizagem e a data de entrega.
+
+\subsection{Heroku}
+Para a hospedagem da aplicação foi utilizado a plataforma em nuvem Heroku, ela proporciona hospedagem de aplicações que rodam no lado do servidor em diversas linguagens. \cite{HerokuDoc}
+
+À princípio, para configuração do Heroku basta conectá-lo a um repositório do Github e definir a branch que será usada para fazer os deploys, em seguida habilitar a opção de deploy automático após passar por uma ferramenta de integração contínua, que para esta aplicação o Travis CI foi aderido.
+
+A Figura 2 representa o ambiente onde é feita a configuração do Heroku:
+
+% Figura
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.7]{img/config-heroku.png}
+	\caption{\label{fig_logo}Configuração do Heroku}
+	\fonte{Os Autores}
+\end{figure}
+
+A configuração do Heroku é simples e feita através da web, mas para o funcionamento e o deploy automático é necessário configurar o Travis CI e o Code Climate.
+
+Abaixo foi representado o processo de integração entre o Heroku, Travis CI e Code Climate.
+
+% Figura
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.45]{img/integracao-ferramentas.png}
+	\caption{\label{fig_logo}Representação da Integração das Ferramentas}
+	\fonte{Os Autores}
+\end{figure}
+
+\subsection{Travis CI e Code Climate}
+No que se diz ao Travis CI, primeiramente precisa ser sincronizado com um repositório do Github público. Em seguida é necessário definir a branch padrão para ser feito o deploy e analisar os commits. Com isso feito, é necessário setar o Code Climate como output dos relatórios dos testes. \cite{TravisDocs}
+
+A figura 4 mostra o ambiente de sincronização do Travis CI:
+
+% Figura
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.4]{img/sinc-travis.png}
+	\caption{\label{fig_logo}Sincronização do Travis CI}
+	\fonte{Os Autores}
+\end{figure}
+
+Na aba settings é necessário setar uma variável de ambiente que identifica o Code Climate como output, o valor dessa variável está disponível na aba `test coverage' no Code Climate.
+
+O  Travis CI faz parte do Continuous Integration, ou seja, o desenvolvimento da aplicação, ao receber uma nova alteração (ou um novo commit no GitHub), faz um conjunto de compilações automaticamente, facilitando a detecção de problemas.
+
+O Code Climate funciona como um Test Coverage para a aplicação, mensurando a cobertura, em formato de porcentagem, dos casos de teste em relação as funcionalidades do projeto.\cite{IntegTravisCode}
+
+A figura 5 mostra respectivamente o ambiente onde são configuradas as variáveis do Travis CI e do Code Climate:
+
+% Figura
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.4]{img/var-travis-codeclimate.png}
+	\caption{\label{fig_logo}Variáveis do Travis CI e do Code Climate}
+	\fonte{Os Autores}
+\end{figure}
+
+Por último, a configuração na aplicação deve ser feita através de um script que será executado pelo Travis CI, o arquivo deve ser nomeado como `.travis.yml'. Nele deve conter as seguintes informações: `language', que identifica a linguagem sendo executada no servidor; `deploy', que contém as informações da plataforma onde o deploy será feito; `install', que é executado os comandos que instalam as dependências e `before script', `script' e `after script' que definem respectivamente script de envio de report do code covarege, comandos de testes e o envio de fato dos reports.
+
+Para que a comunicação seja feita entra o Travis CI e o Heroku, é necessário gerar uma API Key através do heroku CLI que tem um manual completo de instalação na documentação online. O comando que deve ser executado é: `heroku auth:token'. O valor retornado deve ser colocado dentro de `deploy:', `api key:', `secure:', como na figura 6:
+
+% Figura
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.4]{img/instalacao-travis.png}
+	\caption{\label{fig_logo}Exemplo para instalação Travis CI}
+	\fonte{Os Autores}
+\end{figure}
+
+\subsection{Express}
+Para o desenvolvimento do back-end, foi utilizado o framework Express para Node.js. A escolha se deu pelo fato do express facilitar o desenvolvimento do lado do servidor, apresentar um sistema de roteamento simples, além de ser a linguagem usada na disciplina de Engenharia de Software IV, o que diminui a curva de aprendizado da tecnologia.
+
+A aplicação foi agrupada em rotas, as quais são utilizadas pelo front-end para integração com o banco de dados e para recebimento de requisições e respostas.
+
+\subsection{Handlebars}
+De início, o grupo enfrentou problemas na escolha de como tratar o front-end visto tantas tecnologias disponível. Assim, visando facilitar a renderização das páginas e o desenvolvimento de uma aplicação SPA, foi escolhido o Angular como framework. Entretanto, essa escolha trouxe a equipe problemas de integração que acabou resultando no atraso do desenvolvimento do projeto, problemas de rotas com o backend e complexidade de código. 
+
+Após a revisão do projeto com os seus devidos pareceres, foi decidido que o front-end seria gerenciado por uma template mais simples que possibilitasse a continuação do desenvolvimento com a simplificação do código. Por isso, foi escolhido o handlebars como ferramenta para gerenciar as páginas html dinamicamente. Isso facilitou não só a exibição do conteúdo das páginas, mas também o desenvolvimento da estrutura de pastas e de rotas da aplicação. Para configurá-lo no projeto, foi necessário criar uma pasta chamada “views” onde foi transposto todos os arquivos html para extensão handlebars.
+
+\subsection{Bootstrap e Foundation}
+O projeto está usando duas CDNs de bibliotecas CSS, o Zurb Foundation e o Bootstrap. O Zurb é usado no página inicial de usuário deslogado, enquanto o Bootstrap é usado na página de usuário logado. A princípio, foi usado apenas o Zurb Foundation, entretanto, quando houve o problema de ``merge'' com o Angular 8 foi decidido migrar para o HandleBars e, consequntemente, foi definido usar o Bootstrap por maior facilidade de desenvolvimento com o HandleBars.
+
+Todavia, para migrar a página inicial de Zurb Foundation para Bootstrap levaria um tempo que foi utilizado para migrar outras funcionalidades da aplicação.
+
+\subsection{Jest}
+Para assegurar a funcionalidade do código, é utilizado o framework de testes unitários Jest.js, este framework possui diversas funcionalidades para testar as unidades de código, o principal benefício ao adotá-lo é a compatibilidade com outras ferramentas utilizadas durante o desenvolvimento da aplicação, como mongoDB e Postgres, além de ter ótima compatibilidade com Code Climate.
+
+Para a instalação, basta executar o comando `npm instal --save-dev jest' e, então, adicionar as linhas da figura 7 no arquivo `package.json' para que seja feito o report do resultado dos testes ao Code Climate.
+
+\begin{figure}[htb]
+    \centering
+	\includegraphics[scale=0.4]{img/config-jest.png}
+	\caption{\label{fig_logo}Configuração Jest}
+	\fonte{Os Autores}
+\end{figure}
+
+Para a especificação dos testes é necessário criar uma pasta na raiz do projeto com o nome `tests' e os arquivos de testes tem que seguir o o padrão de nomenclatura: `unidade.test.js' onde unidade é o nome da classe, controller, arquivo ou função que será testada. O comando que realiza os testes é: npm run test, que entra em todos os diretórios e sub diretórios por arquivos de testes.
+
+\subsection{Cucumber}
+Para implementação do desenvolvimento orientado a comportamento (behavior driven development - BDD), foi utilizado o framework Cucumber. A configuração foi realizada de forma que cada User Storie desenvolvida no projeto se transformou em uma feature, ao qual foi implementado pelo Cucumber através de cenários para a realização dos testes  end-to-end. Para que esses testes fossem executados, também foi instalado o framework Puppeteer e o módulo Assert, que propiciou respectivamente a executar a aplicação em uma instancia do Chrome e asserção dos testes.
+
+\subsection{MongoDB}
+No escopo anterior, estava sendo utilizado dois bancos de dados. Porém, para a diminuir a complexidade da aplicação, apenas o banco de dados não-relacional MongoDB continuou para realizar o armazenamento de todos os dados da aplicação.
+
+Para importar a tabela que será utilizada, a tabela de nutrientes foi baixada o arquivo CSV do site da Unicamp.
+
+Ao utilizar um banco de dados SQL para armazenar os dados, a tabela deveria ser criada com um valor fixo de quantidade de nutrientes a inserir naquele registro de dieta. Para que fosse feita a criação dinâmica de dieta, independente de tamanho, decidiu-se em utilizar o MongoDB para esse registro.
+
+Para a criação da `collections' para inserir os dados, utilizou-se o MongoDB Atlas, criando um novo cluster e configurando a variável dentro do projeto NutriStats.
+
+A manipulação e realização do CRUD no SQL foi realizada a partir do Mongoose, que define \textit{schemas} para auxiliar a modelagem de dados no MongoDB. Sua função na aplicação é realizar um mapeamento de objetos que estão na aplicação.
+
+%---------------------------------------------------------------------------------------
+\chapter{Cronograma e Sprints}
+Nesse capítulo será explanado como foi o desenvolvimento da aplicação, levando em consideração os sprints distribuídos durante todo o semestre.
+
+\section{Sprint 1}
+Durante o primeiro sprint foi realizado a configuração inicial da aplicação. Houve a criação do repositório no GitHub para que o desenvolvimento fosse compartilhado entre as pessas do grupo. Além disso, foi criado a conta no Heroku para realização do \textit{deploy} para realizar a implantação do trabalho.
+
+Ao final do sprint, foi orientado a implementar algumas ferramentas de teste.
+
+\section{Sprint 2}
+No segundo sprint, o foco foi na implementação do Jest, Cucumber, Travis CI e Code Climate. Além disso, o arquivo .csv contendo as informações nutricionais dos alimentos foi importado para o PostgreSQL por meio do pgAdmin.
+
+O logo da aplicação foi criado e a página inicial contendo uma barra de pesquisa para a busca de alimentos foi desenvolvida. 
+
+Houve um pequeno problema no momento de implementar o Cucumber devido a um conflito entre a ferramenta e o Node.js, portanto essa implementação acabou atrasando.
+
+\section{Sprint 3}
+O problema com o Cucumber foi sanado após umas das aula de engenharia de software, finalizando a configuração básica do Cucumber no sistema.
+
+Foi adicionado a conexão com o banco de dados não-relacional para a criação de dietas. O objetivo era tem um banco que armazenasse dietas de forma dinâmica.
+
+A exibição dos dados da pesquisa foi implementada, porém havia um problema, já que a tabela ultrapassava a tela do computador. Além disso, a parte de cadastro começou a ser desenvolvida.
+
+Na área de cadastro foi encontrado um problema na parte de cadastrar o usuário. Ao separar a tela de cadastro em duas áreas de inserção de dados, o botão `Cadastrar' não funcionava, o que impossibilitava o cadastro.
+
+\section{Sprint 4}
+Foi realizado uma reunião e foi decidido a implementação do Angular no projeto, utilizando o conceito de SPA e da separação por containers para a evolução do projeto.
+
+Durante alguns dias, foi realizada as alterações no trabalho para migrar para Angular. Após a mudança, o problema na parte de cadastro foi sanada por meio da criação dos componentes.
+
+\section{Sprint 5}
+O sprint 5 foi realizado a refatoração do código anterior para a utilização de TypeScript e o Angular.
+
+Além disso, foi implementado o Puppeteer em conjunto ao Cucumber para a realização de testes end-to-end. 
+
+Nesse momento, a utilização de Angular tornou a curva de aprendizado maior, causando dificuldades no progresso de desenvolvimento da aplicação.
+
+\section{Sprint 6}
+Após a apresentação do trabalho, novamente foi realizado uma reunião e foi decidido voltar a versão da aplicação sem Angular e implementar o Handlebars para o desenvolvimento.
+
+Grande parte do sprint estava focado na migração de Angular para Handlebars e retirar o conceito de SPA do trabalho.
